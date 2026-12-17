@@ -67,6 +67,10 @@ assistant:
   timeout_s: 60
   budget_usd: 0.5
   user_agent: dss-vn30/0.1
+  jev_router:
+    enabled: true
+    version: v1
+    theta: 0.5
 
 db:
   path_env: DUCKDB_PATH

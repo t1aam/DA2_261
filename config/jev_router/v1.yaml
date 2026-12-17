@@ -1,0 +1,21 @@
+version: router_v1
+kind:
+  cau_hoi_khac_hoac_ngoai_pham_vi: khac
+  khuyen_nghi_cho_phien_toi: khuyen_nghi
+  rui_ro_cua_danh_muc_khuyen_nghi: rui_ro
+  trang_thai_cap_nhat_du_lieu: du_lieu
+  thi_truong_vn30_thang_nay: thi_truong
+  ket_qua_backtest_cac_chien_luoc: backtest
+  vai_tro_va_hieu_qua_cua_jev: jev
+questions:
+  Q_ROUTE:
+    type: choice
+    instructions: "state.cau_hoi là câu người dùng gõ ở trang Trợ lý của một hệ hỗ trợ quyết định danh mục cổ phiếu VN30. Chọn loại của câu hỏi. Chỉ chọn một loại có câu trả lời mẫu khi câu trả lời mẫu đó trả lời đúng điều người dùng hỏi; câu hỏi về một mã cổ phiếu cụ thể, một ngày hay một kỳ khác tháng này, một phương án hay một luật cụ thể, nghĩa của thuật ngữ, thiết lập của người dùng, kiểm thử phần mềm, yêu cầu đặt lệnh, hoặc ngoài phạm vi hệ thống thì chọn cau_hoi_khac_hoac_ngoai_pham_vi."
+    criteria:
+      cau_hoi_khac_hoac_ngoai_pham_vi: "Mọi câu không thuộc các loại dưới đây: hỏi về một mã cụ thể, một ngày hay kỳ khác tháng này, một phương án hay luật cụ thể, thuật ngữ, thiết lập, kiểm thử phần mềm, đặt lệnh, chào hỏi, hoặc chủ đề ngoài hệ thống."
+      khuyen_nghi_cho_phien_toi: "Hỏi khuyến nghị hiện tại cho phiên hoặc kỳ nắm giữ tới: nên giữ hay chuyển danh mục, phương án được chọn, lý do, cảnh báo kèm theo."
+      rui_ro_cua_danh_muc_khuyen_nghi: "Hỏi mức rủi ro của danh mục sau khuyến nghị: độ biến động, độ lệch chuẩn, đèn rủi ro, mức lỗ có thể (VaR 95%) trong kỳ tới."
+      trang_thai_cap_nhat_du_lieu: "Hỏi dữ liệu giá của hệ thống đã cập nhật chưa: phiên mới nhất, số mã có giá, dữ liệu có bị chậm không."
+      thi_truong_vn30_thang_nay: "Hỏi diễn biến chung của rổ VN30 trong tháng này: VN30-Index tăng hay giảm, tỷ lệ mã tăng, các mã tăng mạnh nhất."
+      ket_qua_backtest_cac_chien_luoc: "Hỏi chiến lược nào tốt nhất trong kiểm định lịch sử (backtest) nói chung: xếp hạng theo Sharpe, lợi suất năm."
+      vai_tro_va_hieu_qua_cua_jev: "Hỏi chung về Jev: Jev là gì, quyết định thế nào, có hiệu quả không, khác gì hệ luật (không hỏi về một ngày cụ thể)."

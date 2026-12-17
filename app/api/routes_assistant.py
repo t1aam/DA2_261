@@ -1,4 +1,5 @@
-"""Trang 9 (Trợ lý): đúng như `app/ui/pages/9_Tro_ly.py`. Có khoá và còn ngân sách → `Assistant` (công cụ chỉ đọc); ngược lại → câu trả lời
+"""Trang 9 (Trợ lý): đúng như `app/ui/pages/9_Tro_ly.py`. Câu hỏi tự do đi qua Jev định tuyến trước: Jev xếp được vào một câu
+hỏi nhanh với p ≥ θ → câu trả lời mẫu. Còn lại: có khoá và còn ngân sách → `Assistant` (công cụ chỉ đọc); ngược lại → câu trả lời
 mẫu `offline_answer` cho câu hỏi nhanh. Không đổi tỷ trọng, không đặt lệnh, không phê duyệt. Khoá API không bao giờ có trong phản hồi.
 """
 import threading
@@ -15,6 +16,7 @@ from app.api.schemas import AssistantIn
 from app.config import load_env
 from app.ui import assistant as A
 from app.ui import data as D
+from app.ui import jev_router as JR
 
 router = APIRouter(prefix="/assistant")
 TOOL_VI = {"xem_trang_thai_du_lieu": "trạng thái dữ liệu", "xem_thiet_lap": "thiết lập", "xem_khuyen_nghi": "khuyến nghị",
@@ -55,6 +57,12 @@ def make_bot(conn):
     return A.Assistant(conn)
 
 
+def route_question(conn, question):
+    """(loại câu hỏi nhanh, p) do Jev chọn, hoặc (None, None) (test thay hàm này; không bao giờ gọi mạng trong test)."""
+    load_env()
+    return JR.try_route(question, conn)
+
+
 def _live(bot):
     return bot.available and bot.spent() < bot.budget
 
@@ -81,7 +89,8 @@ def ask(body: AssistantIn, *, conn: deps.Db):
         raise ApiError(422, "Nhập câu hỏi hoặc chọn một câu hỏi nhanh.")
     bot = make_bot(conn)
     live = _live(bot)
-    if not live and not body.quick:
+    kind, p = (None, None) if body.quick else route_question(conn, question)
+    if not live and not body.quick and not kind:
         raise ApiError(409, "Trợ lý đang ở chế độ trả lời mẫu (" + (REASON_VI["no_key"] if not bot.available else REASON_VI["budget"])
                        + "): chọn một câu hỏi nhanh.")
 
@@ -89,13 +98,16 @@ def ask(body: AssistantIn, *, conn: deps.Db):
         return A.ToolContext(conn, setup, today, bundle_fn=lambda: deps.get_bundle(conn, setup, today))
     history = [(m.role, m.content) for m in body.history]
     cid, known = _recall(body.conversation_id)
-    rep = (bot.ask(question, history, make_ctx(), known) if live
+    rep = (A.Reply(False, reason="jev_route") if kind else bot.ask(question, history, make_ctx(), known) if live
            else A.Reply(False, reason="no_key" if not bot.available else "budget"))
     sources = (known + rep.sources)[-MAX_SOURCES:] if rep.sources else known
     _remember(cid, sources)
     if rep.ok:
         ans = {"role": "assistant", "content": rep.text, "tools": [TOOL_VI.get(n, n) for n in dict.fromkeys(n for n, _ in rep.tools)],
                "unverified": rep.unverified, "usd": rep.usd, "rounds": rep.rounds, "offline": False}
+    elif kind:
+        ans = {"role": "assistant", "content": A.offline_answer(kind, make_ctx()), "offline": True, "tools": [], "unverified": [],
+               "jev_kind": A.QUICK[kind], "jev_p": p}
     elif body.quick:
         text = A.offline_answer(body.quick, make_ctx())
         note = "" if not live else f" (trợ lý không phản hồi: {REASON_VI.get(rep.reason, rep.reason)})"

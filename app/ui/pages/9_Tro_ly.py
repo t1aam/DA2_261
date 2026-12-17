@@ -1,6 +1,7 @@
 """Trang 9: Trợ lý hỏi đáp. Mô hình ngôn ngữ qua OpenRouter chỉ được gọi công cụ ĐỌC trạng thái hệ thống (khuyến nghị, rủi ro,
 thị trường, mã, backtest, luật); không đổi tỷ trọng, không đặt lệnh, không phê duyệt. Không có khoá / hết ngân sách / lỗi mạng → câu trả
-lời mẫu sinh từ chính các công cụ đó cho các câu hỏi nhanh.
+lời mẫu sinh từ chính các công cụ đó cho các câu hỏi nhanh. Câu hỏi tự do đi qua Jev định tuyến trước: Jev xếp được vào một
+câu hỏi nhanh với p ≥ θ → câu trả lời mẫu của câu hỏi nhanh đó.
 """
 import sys
 from pathlib import Path
@@ -13,6 +14,7 @@ from app.config import load_env
 from app.ui import assistant as A
 from app.ui import common
 from app.ui import data as D
+from app.ui import jev_router as JR
 
 TOOL_VI = {"xem_trang_thai_du_lieu": "trạng thái dữ liệu", "xem_thiet_lap": "thiết lập", "xem_khuyen_nghi": "khuyến nghị",
            "xem_phuong_an": "phương án danh mục", "xem_thi_truong": "tổng quan thị trường", "xem_ma": "thông tin mã",
@@ -65,6 +67,9 @@ def show(m):
             names = list(dict.fromkeys(TOOL_VI.get(n, n) for n, _ in m["tools"]))
             st.caption("Đã tra cứu: " + ", ".join(names) + ("" if not expert else f" · {m.get('rounds', 0)} lượt gọi mô hình, "
                                                            f"{D.fmt_num(m.get('usd', 0.0), 5)} USD"))
+        elif m.get("jev_kind"):
+            st.caption(f"Jev xếp câu hỏi vào loại “{m['jev_kind']}” (xác suất {D.fmt_num(m['jev_p'], 2)}); câu trả lời mẫu sinh "
+                       "từ dữ liệu hệ thống.")
         elif m.get("offline"):
             st.caption("Câu trả lời mẫu sinh từ dữ liệu hệ thống (không dùng mô hình ngôn ngữ).")
         if m.get("unverified"):
@@ -90,12 +95,18 @@ if question:
     show(user)
     history = [(m["role"], m["content"]) for m in chat[:-1]]
     with st.spinner("Đang tra cứu dữ liệu và soạn câu trả lời"):
-        rep = bot.ask(question, history, make_ctx(), known) if live else A.Reply(False, reason="no_key" if not bot.available else "budget")
+        kind, p = (None, None) if quick else JR.try_route(question, conn)
+        rep = (A.Reply(False, reason="jev_route") if kind else bot.ask(question, history, make_ctx(), known) if live
+               else A.Reply(False, reason="no_key" if not bot.available else "budget"))
         if rep.sources:
             st.session_state["assistant_sources"] = (known + rep.sources)[-MAX_SOURCES:]
         if rep.ok:
             ans = {"role": "assistant", "content": rep.text, "tools": rep.tools, "unverified": rep.unverified, "usd": rep.usd,
                    "rounds": rep.rounds}
+        elif kind:
+            with common.guard("Không tạo được câu trả lời mẫu"):
+                text = A.offline_answer(kind, make_ctx())
+            ans = {"role": "assistant", "content": text, "offline": True, "jev_kind": A.QUICK[kind], "jev_p": p}
         elif quick:
             with common.guard("Không tạo được câu trả lời mẫu"):
                 text = A.offline_answer(quick, make_ctx())

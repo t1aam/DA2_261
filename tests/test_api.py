@@ -611,6 +611,22 @@ def test_assistant_with_fake_key_uses_mock_transport_only(client, conn, monkeypa
     assert out["offline"] is True and len(seen) == n
 
 
+def test_assistant_free_text_routed_by_jev_gets_template_answer(client, conn, monkeypatch):
+    """Câu hỏi tự do Jev xếp được vào một câu hỏi nhanh → câu trả lời mẫu của câu hỏi đó, không gọi trợ lý sinh văn bản,
+    kể cả khi không có khoá trợ lý; Jev không xếp được → đường cũ (409 khi không có khoá)."""
+    no_network(monkeypatch)
+    asked = []
+    monkeypatch.setattr(routes_assistant, "route_question", lambda c, q: asked.append(q) or ("du_lieu", 0.97))
+    ctx = A.ToolContext(conn, py_setup(), deps.today(), bundle_fn=lambda: bundle_py(conn))
+    out = client.post("/api/assistant/ask", json={"setup": setup_body(), "question": "data cập nhật tới ngày nào rồi"}).json()
+    assert out["content"] == A.offline_answer("du_lieu", ctx) and out["offline"] is True and out["live"] is False
+    assert out["jev_kind"] == A.QUICK["du_lieu"] and out["jev_p"] == 0.97 and asked == ["data cập nhật tới ngày nào rồi"]
+    quick = client.post("/api/assistant/ask", json={"setup": setup_body(), "quick": "rui_ro"}).json()
+    assert asked == ["data cập nhật tới ngày nào rồi"] and "jev_kind" not in quick
+    monkeypatch.setattr(routes_assistant, "route_question", lambda c, q: (None, None))
+    assert client.post("/api/assistant/ask", json={"setup": setup_body(), "question": "Giá vàng?"}).status_code == 409
+
+
 def test_health_and_openapi(client):
     assert client.get("/api/health").json() == {"ok": True}
     assert client.get("/api/openapi.json").status_code == 200

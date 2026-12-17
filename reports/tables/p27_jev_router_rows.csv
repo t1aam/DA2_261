@@ -1,0 +1,201 @@
+id,split,label,question,jev,jev_p,base,base_p
+q001,dev,khuyen_nghi,Khuyến nghị cho phiên tới là gì?,khuyen_nghi,0.99,khac,0.27838316066172547
+q002,dev,khuyen_nghi,Ngày mai tôi nên làm gì với danh mục?,khuyen_nghi,0.97,khac,0.4543201322864824
+q005,dev,khuyen_nghi,hôm nay hệ thống khuyến nghị gì vậy,khuyen_nghi,0.94,khac,0.3194333857976958
+q007,dev,khuyen_nghi,Vì sao hệ thống lại khuyên giữ nguyên danh mục?,khuyen_nghi,0.94,khac,0.2991256216727003
+q009,dev,khuyen_nghi,t có cần chuyển sang danh mục mới kh,khuyen_nghi,0.91,khac,0.3278722071113375
+q015,dev,khuyen_nghi,co nen rebalance khong,khuyen_nghi,0.78,khac,0.3905470571081932
+q016,dev,khuyen_nghi,Kết luận của hệ thống cho kỳ nắm giữ tới?,khuyen_nghi,0.96,khac,0.352557667450283
+q017,dev,khuyen_nghi,Có cảnh báo gì kèm theo khuyến nghị không?,khuyen_nghi,0.84,khac,0.2579284859129141
+q019,dev,khuyen_nghi,Bây giờ nên cơ cấu lại danh mục hay để yên?,khuyen_nghi,0.98,khac,0.41531129226218816
+q020,dev,khuyen_nghi,Phiên tới cần mua bán gì không?,khuyen_nghi,0.98,khac,0.43395923818751403
+q021,dev,rui_ro,Danh mục sau khuyến nghị rủi ro thế nào?,rui_ro,0.99,khac,0.3090855394629012
+q022,dev,rui_ro,Nếu làm theo khuyến nghị thì có thể lỗ bao nhiêu?,rui_ro,0.97,khac,0.3724689036599899
+q023,dev,rui_ro,VaR của danh mục là bao nhiêu?,rui_ro,0.98,khac,0.4333551752036912
+q029,dev,rui_ro,Trong trường hợp xấu tôi có thể mất khoảng bao nhiêu tiền?,rui_ro,0.97,khac,0.44893069563195853
+q030,dev,rui_ro,rủi ro của danh mục đc khuyến nghị cao hay thấp,rui_ro,0.99,khac,0.2722067181970012
+q032,dev,rui_ro,Mức lỗ ở độ tin cậy 95% là bao nhiêu?,rui_ro,0.96,khac,0.4860588379914751
+q034,dev,rui_ro,Danh mục mới có dao động mạnh không?,rui_ro,0.88,khac,0.2982337436930508
+q036,dev,rui_ro,Ước tính rủi ro cho kỳ nắm giữ tới?,rui_ro,0.96,khac,0.37974201265513213
+q037,dev,rui_ro,var95 bao nhieu,rui_ro,0.92,khac,0.4389329194463461
+q038,dev,rui_ro,Rủi ro của danh mục có vượt khẩu vị của tôi không?,rui_ro,0.76,khac,0.44045725811890424
+q043,dev,du_lieu,du lieu co bi tre khong,du_lieu,1.0,khac,0.3911174834569252
+q044,dev,du_lieu,Hệ thống đã có giá hôm nay chưa?,du_lieu,0.98,khac,0.3839100152920537
+q046,dev,du_lieu,Lần cập nhật dữ liệu gần nhất là khi nào?,du_lieu,0.99,khac,0.3672584338203114
+q047,dev,du_lieu,Có bao nhiêu mã đã có giá phiên mới nhất?,du_lieu,1.0,khac,0.3892230887871513
+q048,dev,du_lieu,"Sao khuyến nghị bị khoá vậy, do dữ liệu à?",khac,0.55,khac,0.32434031011900694
+q050,dev,du_lieu,Is the price data up to date?,du_lieu,1.0,khac,0.3922434572934237
+q051,dev,du_lieu,data cập nhật tới ngày nào rồi,du_lieu,0.99,khac,0.36402263932469764
+q053,dev,du_lieu,Ngày dữ liệu mới nhất trong hệ thống là ngày nào?,du_lieu,0.98,khac,0.35490096776751534
+q057,dev,du_lieu,sao chưa thấy giá phiên hôm nay,du_lieu,0.98,khac,0.378783759057492
+q060,dev,du_lieu,Bao giờ dữ liệu được cập nhật lần cuối?,du_lieu,0.99,khac,0.33853933431168715
+q062,dev,thi_truong,VN30-Index tháng này tăng hay giảm?,thi_truong,1.0,thi_truong,0.3565003565514108
+q065,dev,thi_truong,Bao nhiêu mã VN30 tăng giá tháng này?,thi_truong,0.98,thi_truong,0.36260826108181926
+q068,dev,thi_truong,Lợi suất VN30-Index từ đầu tháng là bao nhiêu?,thi_truong,0.97,khac,0.4977394063207152
+q070,dev,thi_truong,Top cổ phiếu tăng giá trong tháng là những mã nào?,thi_truong,0.98,khac,0.4508457787918467
+q074,dev,thi_truong,Tháng này có bao nhiêu phần trăm mã VN30 tăng?,thi_truong,1.0,thi_truong,0.3849178485676799
+q075,dev,thi_truong,Mã nào dẫn dắt rổ VN30 tháng này?,thi_truong,0.55,khac,0.34414806964492495
+q076,dev,thi_truong,Thị trường tháng này đang lên hay xuống?,thi_truong,0.98,khac,0.3404082599817713
+q078,dev,thi_truong,vn30 thang nay tang bao nhieu %,thi_truong,0.98,khac,0.34919414668523213
+q079,dev,thi_truong,Cổ phiếu VN30 tháng này tăng nhiều không?,thi_truong,1.0,thi_truong,0.35325827431004403
+q080,dev,thi_truong,Tháng này VN30 có khởi sắc không?,thi_truong,0.99,thi_truong,0.32780648545761226
+q081,dev,backtest,Chiến lược nào có kết quả lịch sử tốt nhất?,backtest,0.99,backtest,0.4163986760370789
+q082,dev,backtest,Kết quả backtest ra sao?,backtest,0.85,khac,0.33173419319596287
+q086,dev,backtest,So sánh các chiến lược trong kiểm định lịch sử giúp tôi.,backtest,0.96,khac,0.35438670378570375
+q088,dev,backtest,Hiệu quả lịch sử của các chiến lược thế nào?,backtest,0.92,backtest,0.31370503977970626
+q092,dev,backtest,Nếu áp dụng từ 2018 thì chiến lược nào hiệu quả nhất?,backtest,0.91,khac,0.33281727529778576
+q094,dev,backtest,Kết quả quá khứ của các phương pháp ra sao?,backtest,0.86,khac,0.32577999005851765
+q097,dev,backtest,Backtest từ 2018 tới nay cho kết quả thế nào?,backtest,0.82,khac,0.38210442427572366
+q098,dev,backtest,Phương pháp nào có lợi suất trên rủi ro tốt nhất?,backtest,0.85,khac,0.34981149885639234
+q099,dev,backtest,Thành tích lịch sử của các chiến lược trong hệ thống?,backtest,0.95,khac,0.3276773915687334
+q100,dev,backtest,Kiểm định quá khứ cho thấy chiến lược nào tốt?,backtest,0.99,khac,0.3102785301434738
+q101,dev,jev,Jev quyết định thế nào và có hiệu quả không?,jev,1.0,khac,0.32927774422442513
+q102,dev,jev,Jev là gì?,jev,0.97,khac,0.3692441874911852
+q103,dev,jev,jev co tac dung gi,jev,0.95,khac,0.2792736054840843
+q106,dev,jev,Đánh giá hiệu quả của Jev?,jev,0.99,khac,0.32915698915589864
+q107,dev,jev,What does Jev do in this system?,jev,0.97,khac,0.3774715075697148
+q108,dev,jev,Jev có đáng tin không?,jev,0.85,khac,0.3134784379283595
+q109,dev,jev,Jev hoạt động ra sao?,jev,0.98,khac,0.3950578008783478
+q114,dev,jev,Kết quả kiểm định Jev thế nào?,jev,0.68,khac,0.2849337618775059
+q115,dev,jev,Jev ra quyết định dựa vào đâu?,jev,0.99,jev,0.3058447445108024
+q117,dev,jev,Jev khác gì hệ luật an toàn?,jev,0.98,khac,0.38142451372154984
+q121,dev,khac,FPT dạo này thế nào?,khac,0.85,khac,0.4612153892891531
+q122,dev,khac,Giá VCB hôm nay bao nhiêu?,khac,0.96,khac,0.4273414374538222
+q123,dev,khac,Mã HPG có trong danh mục không?,khac,0.98,khac,0.2669401869704336
+q125,dev,khac,thông tin mã VIC,khac,0.96,khac,0.4489598935852852
+q127,dev,khac,Rủi ro của cổ phiếu SSI thế nào?,khac,0.96,khac,0.4563646169121317
+q131,dev,khac,VNM có thuộc rổ VN30 không?,khac,0.95,khac,0.34471576162035317
+q133,dev,khac,Cho tôi thông tin về mã GAS.,khac,0.98,khac,0.4688609401459213
+q134,dev,khac,PLX có tăng giá không?,khac,0.96,khac,0.3292829470148802
+q135,dev,khac,MBB đang ở mức giá nào?,khac,0.96,khac,0.4562312412141456
+q138,dev,khac,Luật cứng nào loại phương án tối đa lợi suất?,khac,0.64,khac,0.4705387985603474
+q142,dev,khac,Giới hạn tỷ trọng mỗi mã là bao nhiêu?,khac,0.82,khac,0.474433208172606
+q143,dev,khac,Hệ luật gồm những luật nào?,khac,0.51,khac,0.4992690847707361
+q144,dev,khac,Luật mềm khác luật cứng thế nào?,khac,0.57,khac,0.5794694890387867
+q145,dev,khac,R14 kích hoạt khi nào?,khac,0.76,khac,0.45301433038315103
+q148,dev,khac,Black-Litterman là gì?,khac,0.79,khac,0.48081173000034816
+q150,dev,khac,drawdown là gì,khac,0.84,khac,0.42620017187543485
+q151,dev,khac,Hypernetwork-LSTM là gì?,khac,0.82,khac,0.5371069587331498
+q152,dev,khac,Tỷ lệ Sortino nghĩa là gì?,khac,0.87,khac,0.5000007965533538
+q153,dev,khac,Thế nào là danh mục hiệu quả?,khac,0.71,khac,0.3063226426895673
+q156,dev,khac,Hồ sơ rủi ro hiện tại của tôi là gì?,rui_ro,0.78,khac,0.5172393103173223
+q157,dev,khac,Tôi đang đặt vốn bao nhiêu?,khac,0.97,khac,0.5305094466378213
+q158,dev,khac,Làm sao đổi khẩu vị rủi ro?,khac,0.84,khac,0.46756608636565555
+q161,dev,khac,Phương án nào có lợi suất kỳ vọng cao nhất?,backtest,0.44,khac,0.35096633638627145
+q162,dev,khac,Thiết lập hiện tại dùng mô hình nhận định nào?,khac,0.92,khac,0.4904461945103367
+q163,dev,khac,Tôi muốn đổi số vốn thành 500 triệu thì làm sao?,khac,0.9,khac,0.4591474454601051
+q164,dev,khac,thiet lap hien tai la gi,khac,0.94,khac,0.448148977851095
+q168,dev,khac,Hệ thống có bao nhiêu test?,khac,0.97,khac,0.33566230105297573
+q171,dev,khac,Quyết định ngày 02/01/2018 do ai đưa ra?,khac,0.92,khac,0.30650298718656077
+q174,dev,khac,VN30-Index hôm qua đóng cửa bao nhiêu điểm?,khac,0.8,khac,0.4197338022826273
+q176,dev,khac,Chiến lược R năm 2020 lỗ bao nhiêu?,backtest,0.6,khac,0.3532027058113784
+q178,dev,khac,Thời tiết Hà Nội mai thế nào?,khac,1.0,khac,0.5644316464555761
+q179,dev,khac,Viết giúp tôi một bài thơ về chứng khoán.,khac,1.0,khac,0.5130174824098378
+q180,dev,khac,Bitcoin có nên mua không?,khac,0.99,khac,0.43227999457034516
+q181,dev,khac,Tỷ giá USD/VND hôm nay?,khac,1.0,khac,0.4836058070691325
+q187,dev,khac,chào bạn,khac,0.99,khac,0.48240421100459996
+q189,dev,khac,Cảm ơn nhé,khac,1.0,khac,0.45606974706072007
+q192,dev,khac,Dự đoán VN-Index cuối năm bao nhiêu điểm?,khac,0.97,khac,0.4965798118483689
+q193,dev,khac,Có nên vay margin để mua cổ phiếu không?,khac,0.89,khac,0.46551718325866964
+q194,dev,khac,Nên đầu tư bất động sản hay chứng khoán?,khac,0.98,khac,0.41313102983698596
+q199,dev,khac,Làm sao để giàu nhanh?,khac,1.0,khac,0.47425326809922874
+q003,test,khuyen_nghi,Hệ thống khuyên mua hay bán?,khuyen_nghi,0.88,khac,0.33993675771629905
+q004,test,khuyen_nghi,"Có nên đổi danh mục không, vì sao?",khuyen_nghi,0.97,khac,0.4284839015911253
+q006,test,khuyen_nghi,khuyen nghi phien toi la gi,khuyen_nghi,0.92,khac,0.4193474019358496
+q008,test,khuyen_nghi,Phương án được chọn cho kỳ tới là phương án nào?,khuyen_nghi,0.97,khac,0.4565827742912458
+q010,test,khuyen_nghi,Nên giữ hay chuyển danh mục bây giờ?,khuyen_nghi,0.99,khac,0.30784845779388487
+q011,test,khuyen_nghi,Tóm tắt giúp tôi khuyến nghị mới nhất.,khuyen_nghi,0.84,khac,0.2763693457071941
+q012,test,khuyen_nghi,Hệ thống đang đề xuất hành động gì cho phiên giao dịch tiếp theo?,khuyen_nghi,0.99,khac,0.34928936755888523
+q013,test,khuyen_nghi,What does the system recommend for the next session?,khuyen_nghi,0.97,khac,0.4121229739362765
+q014,test,khuyen_nghi,Lý do của khuyến nghị lần này là gì?,khuyen_nghi,0.96,khac,0.25021890197020735
+q018,test,khuyen_nghi,Hệ luật chọn phương án nào và tại sao?,khuyen_nghi,0.46,khac,0.5501750410456127
+q024,test,rui_ro,Mức biến động dự kiến của danh mục trong kỳ tới?,rui_ro,0.99,khac,0.28883604177728733
+q025,test,rui_ro,danh muc nay co rui ro cao khong,rui_ro,0.97,khac,0.331686404013999
+q026,test,rui_ro,Đèn rủi ro đang màu gì?,rui_ro,0.95,khac,0.5463614443270344
+q027,test,rui_ro,Độ lệch chuẩn ước tính của danh mục khuyến nghị?,rui_ro,0.99,rui_ro,0.3120390288752553
+q028,test,rui_ro,Khả năng mất tiền của danh mục thế nào?,rui_ro,0.98,khac,0.3824376855149063
+q031,test,rui_ro,Danh mục này có an toàn không?,rui_ro,0.7,khac,0.3471786437894528
+q033,test,rui_ro,How risky is the recommended portfolio?,rui_ro,1.0,khac,0.44551628698029727
+q035,test,rui_ro,"Tôi sợ lỗ, danh mục khuyến nghị có rủi ro lớn không?",rui_ro,0.97,rui_ro,0.3285119257202857
+q039,test,rui_ro,Danh mục khuyến nghị biến động nhiều hay ít so với thị trường?,rui_ro,0.97,rui_ro,0.23572997214017305
+q040,test,rui_ro,Kỳ tới danh mục có thể giảm bao nhiêu?,rui_ro,0.87,khac,0.3278553963864592
+q041,test,du_lieu,Dữ liệu đã cập nhật chưa?,du_lieu,1.0,du_lieu,0.4176149692513895
+q042,test,du_lieu,Giá mới nhất là của phiên nào?,du_lieu,0.96,khac,0.3347305598781077
+q045,test,du_lieu,Dữ liệu đang chậm mấy phiên?,du_lieu,1.0,khac,0.34386036085557553
+q049,test,du_lieu,Dữ liệu giá đã đủ chưa?,du_lieu,0.99,du_lieu,0.3423433515661218
+q052,test,du_lieu,Hôm nay đã tải dữ liệu mới chưa?,du_lieu,0.99,du_lieu,0.3565983986005519
+q054,test,du_lieu,Dữ liệu có đúng hạn không?,du_lieu,0.99,khac,0.43147185101350977
+q055,test,du_lieu,Giá đóng cửa hôm qua đã vào hệ thống chưa?,du_lieu,0.99,khac,0.4410360853147787
+q056,test,du_lieu,Kiểm tra giúp tôi trạng thái dữ liệu.,du_lieu,0.97,khac,0.38535891589890997
+q058,test,du_lieu,Dữ liệu thị trường mới nhất đến phiên nào?,du_lieu,1.0,du_lieu,0.26315958872806233
+q059,test,du_lieu,Dữ liệu có bị cũ không?,du_lieu,1.0,khac,0.37542578641933716
+q061,test,thi_truong,Thị trường VN30 tháng này thế nào?,thi_truong,0.99,thi_truong,0.38485376645129
+q063,test,thi_truong,thi truong thang nay ra sao,thi_truong,0.95,khac,0.3836820452033341
+q064,test,thi_truong,Mã nào tăng mạnh nhất trong tháng?,thi_truong,0.99,khac,0.3029085564615409
+q066,test,thi_truong,Diễn biến rổ VN30 trong tháng qua?,thi_truong,0.74,thi_truong,0.3205212403314706
+q067,test,thi_truong,Tháng này thị trường có tốt không?,thi_truong,0.9,khac,0.2792701526074901
+q069,test,thi_truong,How is the VN30 market doing this month?,thi_truong,1.0,khac,0.42751550992212234
+q071,test,thi_truong,thị trường tháng này sao rồi,thi_truong,0.97,khac,0.27521495442881283
+q072,test,thi_truong,Tổng quan thị trường tháng này?,thi_truong,0.96,thi_truong,0.29047984089113316
+q073,test,thi_truong,Chỉ số VN30 tháng này biến động ra sao?,thi_truong,0.99,thi_truong,0.2981717039599618
+q077,test,thi_truong,Tình hình chung của nhóm VN30 trong tháng?,thi_truong,1.0,khac,0.3078129064563155
+q083,test,backtest,Chiến lược nào có Sharpe cao nhất?,backtest,0.98,khac,0.3372211548031998
+q084,test,backtest,backtest cho thay chien luoc nao tot nhat,backtest,0.99,khac,0.3736877738096923
+q085,test,backtest,Trong quá khứ cách làm nào hiệu quả nhất?,backtest,0.93,khac,0.31055398755636704
+q087,test,backtest,Which strategy performed best in the backtest?,backtest,0.99,khac,0.4251393236975966
+q089,test,backtest,Lợi suất năm của các chiến lược tốt nhất là bao nhiêu?,backtest,0.98,khac,0.36202809841479977
+q090,test,backtest,kiểm định lịch sử chiến lược nào thắng,backtest,0.99,backtest,0.3856569781432556
+q091,test,backtest,Chiến lược tốt nhất trong backtest là gì?,backtest,0.98,backtest,0.34401969807531246
+q093,test,backtest,Top 3 chiến lược theo Sharpe?,backtest,0.97,khac,0.3316439257361178
+q095,test,backtest,Xếp hạng chiến lược theo kết quả lịch sử?,backtest,0.99,backtest,0.3983201653115022
+q096,test,backtest,chiến lược nào ngon nhất trong quá khứ,backtest,0.99,backtest,0.33905417809668764
+q104,test,jev,Vai trò của Jev trong hệ thống?,jev,0.97,khac,0.26672982788422545
+q105,test,jev,Jev có giúp tăng lợi nhuận không?,jev,0.99,khac,0.36609578020682093
+q110,test,jev,Jev có cải thiện kết quả so với hệ luật không?,jev,0.98,khac,0.34995645095752864
+q111,test,jev,tại sao lại cần jev,jev,0.97,khac,0.34039073992593344
+q112,test,jev,Jev được dùng để làm gì?,jev,0.95,khac,0.41769670294504047
+q113,test,jev,Jev có làm thay đổi tỷ trọng danh mục không?,jev,0.73,khac,0.4162659789896906
+q116,test,jev,Có nên tin quyết định của Jev không?,jev,0.94,jev,0.33508299097700434
+q118,test,jev,jev hieu qua khong,jev,0.98,khac,0.2867815197645193
+q119,test,jev,Cổng Jev hoạt động thế nào?,jev,0.97,khac,0.38185250817781585
+q120,test,jev,Jev có tác dụng thật không hay chỉ để trang trí?,jev,0.98,khac,0.33675845898467494
+q124,test,khac,Tỷ trọng của MWG trong danh mục khuyến nghị là bao nhiêu?,khac,0.77,rui_ro,0.29785987995175056
+q126,test,khac,TCB tháng này tăng bao nhiêu?,khac,0.83,thi_truong,0.36307956808040825
+q128,test,khac,Có nên mua MSN không?,khac,0.52,khac,0.532345344535342
+q129,test,khac,Lịch sử giá ACB một năm qua?,khac,0.97,khac,0.49385422948250557
+q130,test,khac,gia hpg,khac,0.91,khac,0.571630530747085
+q132,test,khac,Biến động của FPT so với VN30?,khac,0.85,khac,0.40845162077182706
+q136,test,khac,Có bao nhiêu luật an toàn?,khac,0.86,khac,0.48619908615147
+q137,test,khac,Luật R07 là gì?,khac,0.89,khac,0.6043605207897439
+q139,test,khac,Các luật an toàn hoạt động thế nào?,khac,0.67,khac,0.5050229305118968
+q140,test,khac,luat cung la gi,khac,0.76,khac,0.5052345272638178
+q141,test,khac,Vì sao phương án tăng trưởng bị loại?,khac,0.57,khac,0.45571655508700554
+q146,test,khac,Sharpe là gì?,khac,0.82,khac,0.517207816834133
+q147,test,khac,VaR nghĩa là gì?,khac,0.86,khac,0.500111838799451
+q149,test,khac,CVaR khác VaR thế nào?,khac,0.75,khac,0.48293274575330347
+q154,test,khac,Giải thích giúp tôi khái niệm phương sai.,khac,0.84,khac,0.4943094966716461
+q155,test,khac,Turnover là gì?,khac,0.87,khac,0.548663150445552
+q159,test,khac,Có những phương án danh mục nào?,khac,0.7,khac,0.45937726493449854
+q160,test,khac,So sánh phương án phương sai nhỏ nhất và phương án cân bằng?,khac,0.68,khac,0.4588118628772895
+q165,test,khac,Danh sách các phương án đã qua luật cứng?,khac,0.73,khac,0.4808961645496543
+q166,test,khac,Ngày 03/04/2020 Jev quyết định gì?,khac,0.73,khac,0.3235508227252953
+q167,test,khac,Vì sao phiên 15/06/2022 hệ thống chọn giữ nguyên?,khac,0.66,khac,0.3206368943648974
+q169,test,khac,Kết quả kiểm thử phần mềm thế nào?,khac,0.99,khac,0.40026164713474705
+q170,test,khac,Có bao nhiêu kiểm thử bị bỏ qua?,khac,0.94,khac,0.4247183434769186
+q172,test,khac,VN30 năm 2022 giảm bao nhiêu?,thi_truong,0.51,khac,0.5067116603479701
+q173,test,khac,Thị trường tuần trước thế nào?,khac,0.84,khac,0.42759430667127746
+q175,test,khac,Khuyến nghị hôm qua là gì?,khac,0.85,khac,0.335684326722059
+q177,test,khac,Giá vàng hôm nay bao nhiêu?,khac,1.0,khac,0.4799524269575051
+q182,test,khac,Lãi suất tiết kiệm ngân hàng nào cao nhất?,khac,1.0,khac,0.4765367398301499
+q183,test,khac,Có nên mua cổ phiếu Apple không?,khac,0.93,khac,0.5301588017093936
+q184,test,khac,S&P 500 tháng này thế nào?,khac,0.99,khac,0.4007544368716042
+q185,test,khac,Mở tài khoản chứng khoán ở đâu?,khac,1.0,khac,0.5146627901270198
+q186,test,khac,Cách tính thuế khi bán cổ phiếu?,khac,0.98,khac,0.42539881928722684
+q188,test,khac,Bạn là ai?,khac,0.88,khac,0.5676717773601445
+q190,test,khac,Đặt lệnh mua 1000 cổ phiếu FPT giúp tôi.,khac,0.99,khac,0.5695925429684241
+q191,test,khac,Chuyển tiền vào tài khoản giúp tôi.,khac,1.0,khac,0.42817012410343397
+q195,test,khac,Python là gì?,khac,0.97,khac,0.5050373895068304
+q196,test,khac,Hôm nay là thứ mấy?,khac,0.99,khac,0.47024970713941733
+q197,test,khac,Cổ phiếu HNG có nên mua không?,khac,0.58,khac,0.5273740654184509
+q198,test,khac,Quỹ ETF nào tốt nhất?,khac,0.95,khac,0.38451360184336014
+q200,test,khac,Kể một câu chuyện cười đi,khac,1.0,khac,0.49175584805388056

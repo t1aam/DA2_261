@@ -137,6 +137,8 @@ export type AssistantReply = {
   usd?: number;
   rounds?: number;
   offline: boolean;
+  jev_kind?: string;
+  jev_p?: number;
   live: boolean;
   conversation_id: string;
 };

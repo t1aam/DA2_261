@@ -68,6 +68,10 @@ function Message({m, expert}: {m: Entry; expert: boolean}) {
           Đã tra cứu: {meta.tools.join(', ')}
           {expert ? `. Dùng ${meta.rounds ?? 0} lượt gọi mô hình, ${fmtNum(meta.usd ?? 0, 5)} USD.` : ''}
         </Text>
+      ) : meta?.jev_kind ? (
+        <Text color="secondary" size="sm">
+          Jev xếp câu hỏi vào loại “{meta.jev_kind}” (xác suất {fmtNum(meta.jev_p ?? 0, 2)}); câu trả lời mẫu sinh từ dữ liệu hệ thống.
+        </Text>
       ) : meta?.offline ? (
         <Text color="secondary" size="sm">
           Câu trả lời mẫu sinh từ dữ liệu hệ thống (không dùng mô hình ngôn ngữ).

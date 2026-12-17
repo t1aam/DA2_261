@@ -77,7 +77,7 @@ Khi không có Internet, cửa sổ dòng lệnh in thông báo lỗi kết nố
 
 ## 6. Jev và trợ lý hỏi đáp
 
-Hai chức năng này gọi mô hình ngôn ngữ qua OpenRouter và tốn phí, nên gói không kèm khoá. Không có khoá, hệ thống vẫn chạy đủ:
+Hai chức năng này gọi mô hình qua OpenRouter và tốn phí, nên gói không kèm khoá. Jev là mô hình quyết định không sinh văn bản: chỉ trả lời câu hỏi có kiểu bằng xác suất; trợ lý hỏi đáp dùng mô hình ngôn ngữ. Không có khoá, hệ thống vẫn chạy đủ:
 
 - Cổng Jev ở chế độ OFF (`config/settings.yaml`, `jev.mode`): quyết định cuối do hệ luật đưa ra.
 - Kết quả Jev đã chạy thật trong các lần backtest nằm sẵn trong cơ sở dữ liệu: xem ở trang **Backtest và đánh giá** và mục
@@ -89,6 +89,10 @@ Muốn hỏi Jev trực tiếp cho phiên hiện tại (mục "Hỏi Jev (tham k
 trang Trợ lý: tạo khoá tại https://openrouter.ai/keys, chép `.env.example` thành `.env` trong thư mục gốc, điền
 `OPENROUTER_API_KEY` rồi mở lại giao diện. `JEV_BUDGET_USD` và `ASSISTANT_BUDGET_USD` (không đặt thì 0,5) là trần chi phí tính
 bằng USD; tiêu hết trần thì chức năng tự khoá. Tệp `.env` đã nằm trong `.gitignore`, không đưa lên GitHub.
+
+Khi có khoá, câu hỏi tự do ở trang Trợ lý đi qua Jev trước: Jev xếp câu hỏi vào một trong 6 câu hỏi nhanh với xác suất từ 0,5 thì
+câu trả lời mẫu sinh từ dữ liệu được dùng; còn lại mô hình ngôn ngữ trả lời. Trên 100 câu kiểm tra, Jev xếp đúng 99 câu
+(`reports/tables/p27_jev_router_rows.csv`, cấu hình `config/jev_router/`).
 
 ## 7. Kiểm thử
 
