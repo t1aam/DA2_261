@@ -14,6 +14,7 @@ from app.api.errors import ApiError
 from app.api.files import attachment
 from app.api.jsonutil import clean
 from app.api.schemas import RUN_PATTERN, ApprovalIn, RunRefIn, WithSetup
+from app.dss.monitoring import news_alerts as NA
 from app.ui import assistant as A
 from app.ui import basic, export
 from app.ui import data as D
@@ -81,6 +82,8 @@ def _payload(conn, b, setup, res, f, seconds, persisted):
         else:
             w = D.weight_table(list(b.ctx.tickers), {"Hiện tại": hold, "Sau quyết định": after})
             out["weights"] = {"mode": "change", "table": w, "table_fmt": w.map(D.fmt_pct)}
+    held = NA.held_tickers(b.ctx.tickers, hold, d.weights, res.orders)
+    out["news_alerts"] = {"tickers": held, **NA.safe_alerts(conn.cursor(), b.ctx.as_of, held)}
     out["approval"] = D.approval_of(conn, res.run_id) if persisted else None
     return clean(out)
 

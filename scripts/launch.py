@@ -4,7 +4,8 @@
 
 1. Tạo/cập nhật lược đồ DuckDB (`app.db.migrate`, không đổi dữ liệu đã có).
 2. Trừ khi --offline: cập nhật giá VN30 tới phiên mới nhất từ VCI (`python -m app.data.jobs run_daily`, giới hạn thời gian); có phiên
-   mới thì fit lại nhận định B3/B4 cho ngày mới nhất (`scripts/prepare_demo.py`, vài phút; bỏ bằng --no-fit).
+   mới thì fit lại nhận định B3/B4 cho ngày mới nhất (`scripts/prepare_demo.py`, vài phút; bỏ bằng --no-fit). Cũng tải tin CafeF mới
+   của rổ và cho Jev xếp loại tin mới nếu có khoá (`python -m app.dss.monitoring.news_alerts update`, cảnh báo mềm).
 3. Dữ liệu vẫn trễ quá ngưỡng của luật R01 (không có mạng, VCI lỗi, hoặc --offline) → chế độ demo `DSS_DEMO=1`: ngày quyết định giả lập
    là ngày sau phiên dữ liệu mới nhất, giao diện hiện cảnh báo (`app.ui.data.today`).
 4. Mở Streamlit (http://127.0.0.1:8501) hoặc API kèm giao diện React đã build (http://127.0.0.1:8600) rồi mở trình duyệt. Ctrl+C để dừng.
@@ -21,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 UPDATE_TIMEOUT_S = 900
+NEWS_TIMEOUT_S = 600
 FIT_TIMEOUT_S = 1800
 READY_TIMEOUT_S = 120
 PORTS = {"streamlit": 8501, "react": 8600}
@@ -106,6 +108,8 @@ def main(argv=None):
         say("Chạy offline: không cập nhật dữ liệu.")
     else:
         run_step(["-m", "app.data.jobs", "run_daily"], UPDATE_TIMEOUT_S, "Cập nhật giá VN30 từ VCI (cần Internet)")
+        run_step(["-m", "app.dss.monitoring.news_alerts", "update"], NEWS_TIMEOUT_S,
+                 "Cập nhật tin CafeF; Jev xếp loại tin mới nếu có khoá (chỉ để cảnh báo, không đổi tỷ trọng)")
     latest, stale, max_stale = data_state()
     if latest is None:
         say("Cơ sở dữ liệu chưa có giá. Chạy lại khi có Internet (bỏ --offline). Dừng.")

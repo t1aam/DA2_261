@@ -23,12 +23,13 @@ def _prices(dates, tickers=("FPT", "VCB")):
 
 def test_migrate_from_empty_then_idempotent(conn):
     assert migrate.migrate(conn) == ["001_init.sql", "002_keys_cash_flags.sql", "003_views_skill_raw.sql",
-                                      "004_views_q_raw_members.sql"]
+                                      "004_views_q_raw_members.sql", "005_news.sql"]
     assert migrate.migrate(conn) == []
     tables = {(s, t) for s, t in conn.execute(
         "SELECT table_schema, table_name FROM information_schema.tables").fetchall()}
     for need in [("market", "prices_daily"), ("model", "candidates"), ("dss", "jev_calls"),
-                 ("dss", "decisions"), ("dss", "approvals"), ("model", "returns_daily")]:
+                 ("dss", "decisions"), ("dss", "approvals"), ("model", "returns_daily"), ("market", "news_cafef"),
+                 ("dss", "news_labels")]:
         assert need in tables
 
 

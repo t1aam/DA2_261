@@ -80,7 +80,7 @@ def test_migrate_003_on_db_with_001_002_only(tmp_path, monkeypatch):
             mp.setattr(migrate, "MIGRATIONS", old)
             assert len(migrate.migrate(c)) == 2
         c.execute("INSERT INTO model.views (run_id, rebalance_date, ticker, model) VALUES ('r', DATE '2024-01-02', 'A', 'B3')")
-        assert migrate.migrate(c) == ["003_views_skill_raw.sql", "004_views_q_raw_members.sql"]
+        assert migrate.migrate(c) == ["003_views_skill_raw.sql", "004_views_q_raw_members.sql", "005_news.sql"]
         assert c.execute("SELECT skill_raw FROM model.views").fetchone()[0] is None
     finally:
         engine.close()

@@ -67,7 +67,7 @@ Khi không có Internet, cửa sổ dòng lệnh in thông báo lỗi kết nố
 
 1. **Tổng quan**: diễn biến VN30 theo tuần, tháng, quý.
 2. **Thiết lập**: nhập vốn, trả lời 4 câu hỏi khẩu vị rủi ro, nhập danh mục đang giữ (nếu có), bấm "Lưu thiết lập".
-3. **Khuyến nghị**: bấm "Chạy khuyến nghị" để xem quyết định, tỷ trọng, lệnh lô 100, lời giải thích; tải Excel hoặc PDF.
+3. **Khuyến nghị**: bấm "Chạy khuyến nghị" để xem quyết định, tỷ trọng, lệnh lô 100, lời giải thích, tin cần lưu ý; tải Excel hoặc PDF.
 4. Đổi công tắc "Chế độ hiển thị" ở thanh bên sang **Chuyên gia** để xem tập phương án, kết quả 14 luật và trạng thái cổng Jev.
 5. **Phương án danh mục**: biên hiệu quả và các phương án đã qua luật cứng. Jev chỉ chọn trong tập này, không tạo tỷ trọng.
 6. **Kịch bản**: sốc VN30, ngành, mã; stress theo các đợt sụt giảm lịch sử; what-if đổi hồ sơ rủi ro; Monte Carlo, VaR/CVaR.
@@ -94,10 +94,17 @@ Khi có khoá, câu hỏi tự do ở trang Trợ lý đi qua Jev trước: Jev 
 câu trả lời mẫu sinh từ dữ liệu được dùng; còn lại mô hình ngôn ngữ trả lời. Trên 100 câu kiểm tra, Jev xếp đúng 99 câu
 (`reports/tables/p27_jev_router_rows.csv`, cấu hình `config/jev_router/`).
 
+Mục **Tin cần lưu ý** ở trang Khuyến nghị liệt kê tin CafeF của các mã đang giữ hoặc sẽ giữ mà Jev xếp là xấu cho cổ đông (10 tin
+mới nhất mỗi mã trong 20 phiên). Mục này chỉ để tham khảo, không đổi tỷ trọng hay quyết định. Trên 200 tiêu đề gán tay, Jev xếp
+đúng 85%; điểm tin không dự báo được lợi suất (AUC ngoài mẫu 0,517), nên không dùng làm tín hiệu giao dịch
+(`reports/tables/p28_jev_news_scores.csv`, nhãn `config/jev_news/labels_v1.csv`). Gói có sẵn nhãn của tin tới ngày đóng gói; khi
+`ChayStreamlit.bat` hoặc `ChayReact.bat` cập nhật dữ liệu, tin mới được tải và chỉ được Jev xếp loại nếu có khoá (mỗi mã một lời
+gọi, khoảng 0,004 USD cho cả rổ).
+
 ## 7. Kiểm thử
 
 - Nhấp đúp `KiemThu.bat`. Bộ test dùng cơ sở dữ liệu tạm và mô hình giả, không ghi vào `data/dss_vn30.duckdb`. Trên máy thử
-  bộ test chạy khoảng 6 phút, kết quả `1466 passed, 5 skipped`. Năm test bỏ qua vì môi trường: Windows không có `make` và
+  bộ test chạy khoảng 5 phút, kết quả `1501 passed, 5 skipped`. Năm test bỏ qua vì môi trường: Windows không có `make` và
   `signal.SIGALRM`, chưa cài `pypdf`, gói không kèm bản sao CSDL phát triển `data/ui_dev_copy.duckdb`, và một test đo thời gian
   chỉ chạy khi đặt `RUN_SLOW=1`.
 - Test giao diện React, cần Node.js: `cd web`, `npm ci`, rồi `npm run test`.

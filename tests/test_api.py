@@ -350,6 +350,22 @@ def test_preview_matches_python_and_writes_nothing(client, conn):
     assert [o["shares"] for o in r["orders"]] == [o.shares for o in orders]
 
 
+def test_preview_news_alerts_read_only(client, conn):
+    """Tin Jev đã xếp là xấu của mã đang giữ hoặc sẽ giữ hiện ở news_alerts; không gọi Jev, lệnh và quyết định không đổi."""
+    r0 = client.post("/api/recommendation/preview", json={"setup": setup_body()}).json()
+    held = r0["news_alerts"]["tickers"]
+    assert held and r0["news_alerts"]["items"] == []
+    conn.execute("INSERT INTO market.news_cafef VALUES (?, '/x.chn', ?, 'Tin xấu'), (?, '/y.chn', ?, 'Tin thường')",
+                 [held[0], r0["as_of"], held[0], r0["as_of"]])
+    conn.execute("INSERT INTO dss.news_labels (ticker, url, choice, p_bad) VALUES (?, '/x.chn', 'tin_xau_cho_co_dong', 0.9), "
+                 "(?, '/y.chn', 'trung_tinh_hoac_khong_lien_quan', 0.1)", [held[0], held[0]])
+    before = counts(conn, "dss.jev_calls")
+    r = client.post("/api/recommendation/preview", json={"setup": setup_body()}).json()
+    assert [(i["ticker"], i["url"], i["p_bad"]) for i in r["news_alerts"]["items"]] == [(held[0], "/x.chn", 0.9)]
+    assert r["news_alerts"]["n_news"] == 2 and r["news_alerts"]["n_labeled"] == 2
+    assert r["orders"] == r0["orders"] and r["decision"] == r0["decision"] and counts(conn, "dss.jev_calls") == before
+
+
 def test_run_writes_db_approval_and_exports(client, conn):
     r = client.post("/api/recommendation/run", json={"setup": setup_body()}).json()
     rid = r["run_id"]

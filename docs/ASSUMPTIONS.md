@@ -447,3 +447,16 @@ Giao thức đăng ký trước trong PROGRESS.md `### Task: p20-hparam-b4`: B4 
 - **Giả định:** bộ 200 câu có nhãn (`config/jev_router/questions_v1.csv`) do người làm đồ án viết và gán nhãn khi viết, đại diện cho câu hỏi thật của người dùng; chưa có câu hỏi thật đủ nhiều để thay. Quy tắc nhãn và tiêu chí K1, K2 ghi trước lần gọi Jev đầu (PROGRESS.md, Task jev-router).
 - **Ngưỡng:** θ = 0,5, chọn trên nửa dev theo quy tắc đăng ký trước (nhỏ nhất trong {0,5…0,9} có tỷ lệ trả lời sai mẫu ≤ 5%); không chỉnh theo kết quả test. Câu Jev lỗi tính là `khac`.
 - **Kết quả:** run `jevR_p27`, `reports/p27_jev_router.md`. Lời gọi từ trang Trợ lý ghi vào `dss.jev_calls` với run_id `assistant_router`, dùng chung trần `JEV_BUDGET_USD`; không có khoá thì không gọi.
+
+## A113 — Jev đọc tiêu đề tin theo mã: kiểm vai trò và kiểm dự báo (jevN_p28, 2026-12-17)
+- Chỉ SHADOW, không vào quyết định. Quy trình, nhãn và tiêu chí K0–K3 ghi trước lần gọi Jev đầu tiên; mã `app/backtest/jev_news.py`, `scripts/run_jev_news.py`, kết quả `reports/p28_jev_news.md`.
+- Tin từ endpoint web không chính thức của CafeF (`Events_RelatedNews_New.aspx`, `app/data/news_sources.py`); giờ đăng theo trang, tin chỉ có ngày ghi 00:00. Mục "tin liên quan" có cả bài chung về ngành, thị trường.
+- 200 nhãn kiểm tra vai trò (`config/jev_news/labels_v1.csv`) do tác giả gán trước khi gọi Jev, một người gán, không đo độ đồng thuận.
+- Mỗi mã ở mỗi mốc chỉ lấy tối đa 10 tin mới nhất trong 20 phiên tới t (giới hạn chi phí). Mô hình nền của Jev có thể đã thấy tin 2018–2026 khi huấn luyện.
+- Giao dịch nội bộ VCI dùng `publicDate` (có thể muộn hơn ngày đăng ký) để không nhìn trước.
+
+## A114 — Cảnh báo mềm từ tin trên trang Khuyến nghị (news-alerts, 2026-12-18)
+- Jev xếp loại tiêu đề tin của các mã đang giữ hoặc sẽ giữ đúng như cách đã kiểm ở A113 (bộ v6, mỗi mã một lời gọi, tối đa 10 tin mới nhất trong 20 phiên tới ngày dữ liệu). Cảnh báo = tin mà lựa chọn của Jev là `tin_xau_cho_co_dong`; không thêm ngưỡng mới.
+- Chỉ để tham khảo: không đổi tỷ trọng, không vào hệ luật, cổng Jev hay backtest. Kết quả A113 cho thấy điểm tin không dự báo được lợi suất vượt trội 20 phiên (AUC ngoài mẫu 0,517, p = 0,10), nên cảnh báo không được trình bày như tín hiệu giao dịch.
+- Lỗi Jev hay thiếu khoá → tin chưa có nhãn, không coi là trung tính; trang ghi số tin đã xếp loại trên tổng số tin trong cửa sổ.
+- Cập nhật: `python -m app.dss.monitoring.news_alerts update` (trình khởi động gọi sau khi cập nhật giá) tải trang tin mới của rổ hiện hành rồi gán nhãn tin chưa có nhãn; lời gọi ghi `dss.jev_calls` với run_id `news_live`, dùng chung trần `JEV_BUDGET_USD`. Nhãn lưu ở `dss.news_labels`; tin đã có nhãn không hỏi lại.

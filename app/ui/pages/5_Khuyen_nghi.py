@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from app.dss.monitoring import news_alerts as NA
 from app.ui import basic, charts, common, export
 from app.ui import data as D
 from app.ui import jev_live as JL
@@ -147,6 +148,29 @@ if d.weights is not None:
         st.subheader("Tỷ trọng sau quyết định")
         w = D.weight_table(rec["weights"], {"Hiện tại": rec["hold"], "Sau quyết định": after})
         st.dataframe(w.map(D.fmt_pct))
+
+st.subheader("Tin cần lưu ý")
+held = NA.held_tickers(rec["weights"], rec["hold"], d.weights, res.orders)
+na = NA.safe_alerts(conn.cursor(), rec["as_of"], held)
+unlabeled = na["n_news"] - na["n_labeled"]
+if na.get("error"):
+    st.warning(f"Chưa đọc được tin ({na['error']}); khuyến nghị ở trên không bị ảnh hưởng.")
+elif not held:
+    st.write("Danh mục chưa có mã nào.")
+else:
+    if na["items"]:
+        tbl = pd.DataFrame([{"Mã": i["ticker"], "Đăng lúc": i["published_at"], "Tiêu đề": i["title"], "Nguồn": i["link"]}
+                            | ({"p xấu": i["p_bad"]} if expert else {}) for i in na["items"]])
+        st.dataframe(tbl, hide_index=True, column_config={"Nguồn": st.column_config.LinkColumn("Nguồn", display_text="CafeF")})
+    elif unlabeled:
+        st.write(f"Jev chưa xếp loại {unlabeled}/{na['n_news']} tin trong 20 phiên gần nhất nên chưa biết có tin xấu hay không.")
+    else:
+        st.write("Không có tin nào được Jev xếp là xấu cho cổ đông trong 20 phiên gần nhất.")
+    if na["items"] and unlabeled:
+        st.write(f"Còn {unlabeled}/{na['n_news']} tin chưa được Jev xếp loại, chưa rõ có xấu hay không.")
+    st.caption(f"Jev đọc tiêu đề tin CafeF của các mã đang giữ hoặc sẽ giữ (10 tin mới nhất mỗi mã trong 20 phiên tới ngày dữ "
+               f"liệu; đã xếp loại {na['n_labeled']}/{na['n_news']} tin). Chỉ để tham khảo: không đổi tỷ trọng, không vào hệ luật "
+               "và không dự báo giá" + (" (A114; kiểm tra: đúng 85% trên 200 tiêu đề gán tay, AUC dự báo 0,517)." if expert else "."))
 
 st.subheader("Xuất báo cáo")
 with common.guard("Không tạo được báo cáo"):

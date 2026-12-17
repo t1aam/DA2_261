@@ -1,0 +1,8 @@
+version: v6
+template:
+  type: choice
+  instructions: "state.tin.{id} là tiêu đề một bài báo hoặc một công bố thông tin liên quan tới cổ phiếu state.ma. Chỉ dựa vào điều tiêu đề nói, sự việc trong tiêu đề là tin tốt, tin xấu hay trung tính đối với cổ đông của state.ma? Không đoán diễn biến giá sau đó."
+  criteria:
+    trung_tinh_hoac_khong_lien_quan: "Tiêu đề chỉ thông báo lịch hay thủ tục (ngày đăng ký cuối cùng, ngày trả cổ tức thường kỳ, họp đại hội, niêm yết bổ sung, bổ nhiệm nhân sự), nói chung về thị trường hay ngành mà không nói rõ tác động tới state.ma, hoặc không đủ thông tin để biết tốt hay xấu."
+    tin_tot_cho_co_dong: "Tiêu đề nói điều có lợi cho cổ đông của state.ma: lợi nhuận hay doanh thu tăng, lãi kỷ lục, vượt kế hoạch, hợp đồng hay dự án mới, tăng cổ tức, cổ đông lớn hay người nội bộ mua vào, được nâng hạng hay khuyến nghị mua, khối ngoại mua ròng mạnh mã này, cổ phiếu tăng mạnh nhờ thông tin tốt."
+    tin_xau_cho_co_dong: "Tiêu đề nói điều bất lợi cho cổ đông của state.ma: lỗ, lợi nhuận hay doanh thu giảm, không đạt kế hoạch, bị xử phạt, điều tra, kiện tụng, nợ xấu tăng, phát hành pha loãng, cổ đông lớn hay người nội bộ bán ra, bị hạ hạng hay khuyến nghị bán, khối ngoại bán ròng mạnh mã này, cổ phiếu giảm mạnh."

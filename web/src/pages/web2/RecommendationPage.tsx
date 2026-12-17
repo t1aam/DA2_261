@@ -240,6 +240,7 @@ function Result({rec, setup}: {rec: RecResult; setup: SetupBody}) {
       ) : null}
 
       <Weights rec={rec} />
+      <NewsAlerts rec={rec} />
 
       <section {...stylex.props(s.stack)} aria-label="Lệnh">
         <SectionTitle>{expert ? `Lệnh lô ${rec.lot}` : 'Lệnh cần đặt'}</SectionTitle>
@@ -429,6 +430,56 @@ function Weights({rec}: {rec: RecResult}) {
           <NumTable caption="Tỷ trọng hiện tại và sau quyết định" table={w.table_fmt} />
         </div>
       </Collapsible>
+    </section>
+  );
+}
+
+function NewsAlerts({rec}: {rec: RecResult}) {
+  const {expert} = useMode();
+  const n = rec.news_alerts;
+  const unlabeled = n.n_news - n.n_labeled;
+  return (
+    <section {...stylex.props(s.stack)} aria-label="Tin cần lưu ý">
+      <SectionTitle>Tin cần lưu ý</SectionTitle>
+      {n.error ? (
+        <Text>Chưa đọc được tin ({n.error}); khuyến nghị ở trên không bị ảnh hưởng.</Text>
+      ) : !n.tickers.length ? (
+        <Text>Danh mục chưa có mã nào.</Text>
+      ) : n.items.length ? (
+        <ul style={{margin: 0, paddingInlineStart: 20, display: 'grid', gap: 6}}>
+          {n.items.map((i) => (
+            <li key={i.ticker + i.url}>
+              <Text>
+                <strong>{i.ticker}</strong> · {i.published_at} ·{' '}
+                {i.link ? (
+                  <a href={i.link} target="_blank" rel="noreferrer">
+                    {i.title}
+                  </a>
+                ) : (
+                  i.title
+                )}
+                {expert && i.p_bad !== null ? ` (p xấu ${i.p_bad.toFixed(2).replace('.', ',')})` : ''}
+              </Text>
+            </li>
+          ))}
+        </ul>
+      ) : unlabeled ? (
+        <Text>
+          Jev chưa xếp loại {unlabeled}/{n.n_news} tin trong 20 phiên gần nhất nên chưa biết có tin xấu hay không.
+        </Text>
+      ) : (
+        <Text>Không có tin nào được Jev xếp là xấu cho cổ đông trong 20 phiên gần nhất.</Text>
+      )}
+      {!n.error && n.items.length > 0 && unlabeled > 0 && (
+        <Text>
+          Còn {unlabeled}/{n.n_news} tin chưa được Jev xếp loại, chưa rõ có xấu hay không.
+        </Text>
+      )}
+      <Caption>
+        Jev đọc tiêu đề tin CafeF của các mã đang giữ hoặc sẽ giữ (10 tin mới nhất mỗi mã trong 20 phiên tới ngày dữ liệu; đã xếp loại{' '}
+        {n.n_labeled}/{n.n_news} tin). Chỉ để tham khảo: không đổi tỷ trọng, không vào hệ luật và không dự báo giá
+        {expert ? ' (A114; kiểm tra: đúng 85% trên 200 tiêu đề gán tay, AUC dự báo 0,517).' : '.'}
+      </Caption>
     </section>
   );
 }

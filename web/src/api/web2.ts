@@ -140,6 +140,8 @@ export type RecResult = {
   warnings: {rule: string; candidate: string; message: string}[];
   orders: RecOrder[];
   adjust_notes: string[];
+  news_alerts: {tickers: string[]; n_news: number; n_labeled: number; error?: string;
+    items: {ticker: string; published_at: string; title: string; url: string; link: string | null; p_bad: number | null}[]};
   weights: null | {mode: 'all_cash'} | {mode: 'unchanged'; table_fmt: Table; cash_fmt: string; table: Table; cash: number} | {mode: 'change'; table: Table; table_fmt: Table};
   approval: Approval;
 };
