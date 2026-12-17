@@ -1,0 +1,36 @@
+version: v1
+questions:
+  Q_ACTION:
+    type: choice
+    instructions: "Hành động phù hợp nhất cho danh mục VN30 ở phiên này là gì, xét chế độ thị trường, chất lượng dự báo, cảnh báo luật và chi phí tái cân bằng?"
+    criteria:
+      REBALANCE: "Lợi ích kỳ vọng của việc chuyển sang phương án mới rõ ràng lớn hơn chi phí giao dịch và rủi ro tăng thêm."
+      HOLD: "Lợi ích tái cân bằng không rõ ràng hoặc nhỏ hơn chi phí; giữ nguyên danh mục hiện tại."
+      REDUCE_RISK: "Rủi ro thị trường hoặc rủi ro danh mục đang cao so với hồ sơ nhà đầu tư; cần chuyển sang phương án ít biến động hơn."
+      REVIEW: "Tình huống bất thường hoặc thông tin mâu thuẫn; cần người dùng xem xét trước khi hành động."
+  Q_PORTFOLIO:
+    type: choice
+    instructions: "Phương án nào trong candidates phù hợp nhất với chế độ thị trường hiện tại, chất lượng dự báo và hồ sơ nhà đầu tư?"
+    criteria:
+      HOLD: "Giữ nguyên tỷ trọng hiện tại."
+      MIN_VAR: "Phương sai nhỏ nhất; ưu tiên bảo toàn vốn khi biến động cao hoặc dự báo yếu."
+      CONSERVATIVE: "Điểm thận trọng trên biên hiệu quả; rủi ro thấp, vẫn dùng một phần nhận định."
+      BALANCED: "Điểm cân bằng lợi suất – rủi ro trên biên hiệu quả."
+      GROWTH: "Điểm tăng trưởng; chấp nhận rủi ro cao hơn để theo nhận định khi dự báo đáng tin."
+      MAX_RET: "Lợi suất kỳ vọng lớn nhất; rất tập trung."
+  Q_RISK:
+    type: score
+    instructions: "Mức rủi ro thị trường VN30 hiện tại?"
+    criteria: ["Rất thấp", "Thấp", "Trung bình", "Cao", "Rất cao"]
+  Q_ALERT:
+    type: noul
+    instructions: "Có tình huống cần người dùng đặc biệt chú ý trước khi phê duyệt không?"
+    criteria:
+      "true": "Có cảnh báo luật nghiêm trọng, biến động bất thường, sụt giảm lớn, hoặc mâu thuẫn giữa dự báo và thị trường."
+      "false": "Không có điều gì bất thường cần chú ý thêm."
+  Q_VIEW_TRUST:
+    type: noul
+    instructions: "Nhận định LSTM hiện tại có đủ tin cậy để làm căn cứ tái cân bằng không?"
+    criteria:
+      "true": "Tỷ lệ nhận định hợp lệ cao, kỹ năng dự báo gần đây dương và ổn định, phù hợp với chế độ thị trường."
+      "false": "Tỷ lệ nhận định hợp lệ thấp, kỹ năng dự báo gần đây yếu hoặc âm, hoặc chế độ thị trường vừa đổi."

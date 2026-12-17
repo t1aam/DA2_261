@@ -1,0 +1,16 @@
+version: 2
+rules:
+  - {id: R01, kind: hard, action: block,    desc: "Dữ liệu trễ > 1 phiên giao dịch → BLOCKED", params: {max_stale_sessions: 1}}
+  - {id: R02, kind: hard, action: zero,     desc: "Mã có cờ chất lượng xấu (giá ≤ 0, nhảy vượt biên độ không do điều chỉnh) → w_i = 0", params: {price_limit: 0.15}}
+  - {id: R03, kind: hard, action: sell_only, desc: "Mã không còn trong VN30 hiện hành → chỉ cho phép bán"}
+  - {id: R04, kind: hard, action: reject,   desc: "1ᵀw = 1, w ≥ 0 (sai số > 1e-6 → chặn)", params: {tol: 1.0e-6}}
+  - {id: R05, kind: hard, action: reject,   desc: "w_i ≤ w_max", params: {tol: 1.0e-6}}
+  - {id: R06, kind: hard, action: reject,   desc: "Tỷ trọng ngành ≤ g_max", params: {tol: 1.0e-6}}
+  - {id: R07, kind: hard, action: drop_order, desc: "Lệnh < 0,3% NAV → loại"}
+  - {id: R08, kind: hard, action: fix_orders, desc: "Lô 100; bán trước mua; không vượt tiền mặt khả dụng"}
+  - {id: R09, kind: hard, action: fix_orders, desc: "Cổ phiếu mua chưa về (T+2) → không được bán"}
+  - {id: R10, kind: soft, action: warn,     desc: "Chi phí khấu hao vượt lợi ích: U_k(phương án) < U_k(HOLD) → cảnh báo", params: {turnover_warn: auto}}
+  - {id: R11, kind: soft, action: warn,     desc: "Số mã < 6 hoặc HHI > 0,11 → cảnh báo tập trung (TT 98/2020/TT-BTC Điều 35.4)", params: {min_names: 6, hhi_max: 0.11}}
+  - {id: R12, kind: soft, action: warn,     desc: "CVaR₉₅ danh mục > ngưỡng theo hồ sơ → cảnh báo rủi ro", params: {limit_from_profile: cvar95_limit}}
+  - {id: R13, kind: soft, action: warn,     desc: "Không nhận định nào qua kiểm định kỹ năng → cảnh báo dự báo yếu"}
+  - {id: R14, kind: soft, action: warn,     desc: "Drawdown so với đỉnh 252 phiên > 1 − exp(−z·σ_năm) → cảnh báo mô hình rủi ro không còn khớp", params: {limit_from_profile: drawdown_limit, z: 1.96}}

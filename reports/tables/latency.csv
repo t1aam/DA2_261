@@ -1,0 +1,10 @@
+bước,p50_ms,p95_ms,số_lần
+"Huấn luyện B4 (một lần, ngoài đường khuyến nghị)",16871.790399993188,16871.790399993188,1
+Hypernetwork sinh trọng số lớp đầu ra (56 mã),0.13279999257065356,0.2937699944595807,300
+Cả mạng một lượt: LSTM + hypernetwork (56 mã),1.0429000030853786,1.7481100068835072,90
+"Trạng thái thị trường s_t, cả 2968 phiên (cách cũ)",196.14879999426194,230.7848900025419,30
+"Trạng thái thị trường s_t, chỉ dòng cuối (cách mới)",5.9263500006636605,8.769875008874806,30
+predict B4 cả rổ (cách cũ),116.6905999998562,186.2348800044856,30
+predict B4 cả rổ (cách mới),7.404249998216983,9.131024993985191,30
+Dự báo trong phiên: ghép phiên tạm + s_t + predict,9.046049999597017,10.793774997000583,30
+"Một lần chạy khuyến nghị (dựng bối cảnh + 14 luật + lệnh, Jev tắt)",242.4077500036219,270.0650699924154,10

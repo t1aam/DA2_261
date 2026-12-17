@@ -1,0 +1,13 @@
+bac,strategy,them_gi,so_voi,sharpe,delta_sharpe,p_boot_toan_ky,p_boot_ngoai_mau,run_id
+M0,B2,Baseline: Markowitz MV trên lịch sử (không dự báo),,0.209356,,,,p22b_20261210_0055
+M1,B3,Black–Litterman + view từ LSTM,B2,0.656182,0.44682600000000006,0.0418,,r2_20261210_b
+M2,B4,Thay LSTM bằng Hypernetwork-LSTM,B3,0.651459,-0.004723000000000033,0.8758,,r2_20261210_p
+M3,R_B4,+ 14 luật quyết định (hệ luật),B4,0.581656,-0.06980300000000006,0.0186,,r2_20261210_p
+M4,J_B4,+ Jev chọn phương án đã qua luật cứng (DSS-Jev),R_B4,0.651459,0.06980300000000006,0.0186,0.5302,jevE_p24v4h_J_B4
+nhánh B3,R,B3 + 14 luật,B3,0.583859,-0.07232300000000003,0.0474,,r2_20261210_b
+nhánh B3,J,B3 + 14 luật + Jev,R,0.656182,0.07232300000000003,0.0474,0.4704,jevE_p24v4h_J
+tham chiếu,B0,Trọng số đều trên tập đủ điều kiện (chiếu lên ràng buộc),,0.415331,,,,p22b_20261210_0055
+tham chiếu,B1,Phương sai tối thiểu trên Σ lịch sử (θ = 0),,0.054137,,,,p22b_20261210_0055
+tham chiếu,B5,Trọng số theo vốn hoá thị trường (chiếu lên ràng buộc),,0.629506,,,,p22b_20261210_0055
+tham chiếu,MV_ALWAYS,"Luôn chọn MIN_VAR (B3; replay, MockJev qua Judge; p8)",,0.06618486872520696,,,,exp_20261125_1403
+tham chiếu,MV_ALWAYS_B4,"Luôn chọn MIN_VAR (B4; replay, MockJev qua Judge; p8)",,0.052556841736635405,,,,exp_20261125_1403

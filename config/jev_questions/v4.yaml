@@ -1,0 +1,8 @@
+version: v4
+questions:
+  Q_TRADE:
+    type: noul
+    instructions: "Dùng các dữ kiện của HOLD và của phương án T (state.target) trong state. Xác suất độ hữu dụng U thực hiện của T trong H phiên tới cao hơn U của HOLD là bao nhiêu? U = lợi suất H phiên tới − chi phí chuyển danh mục (0 với HOLD) − (λ/2)·phương sai thực hiện của lợi suất ngày × H."
+    criteria:
+      "true": "U thực hiện của T trong H phiên tới cao hơn U thực hiện của HOLD."
+      "false": "U thực hiện của T trong H phiên tới không cao hơn U thực hiện của HOLD."

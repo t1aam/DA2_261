@@ -1,0 +1,20 @@
+{
+ "run_id": "modelv2_20261125_1737",
+ "seed": 42,
+ "universe": "historical",
+ "workers": 10,
+ "H": 20,
+ "secs": 747.8758733272552,
+ "selected": "ab_rank_feat",
+ "selected_nn": "ab_rank_feat",
+ "selected_cheap": "mom20",
+ "v2_nn": {
+  "epochs": 20,
+  "patience": 3
+ },
+ "reg": {
+  "weight_decay": 0.05,
+  "dropout": 0.2,
+  "n_seeds": 5
+ }
+}

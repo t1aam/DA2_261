@@ -1,0 +1,27 @@
+{
+ "run_id": "datav2_20261130_2324",
+ "seed": 42,
+ "universe": "historical",
+ "workers": 6,
+ "variants": [
+  "B4_base",
+  "B4_fut",
+  "B4_prod_2015",
+  "B4_fut_fill"
+ ],
+ "H": 20,
+ "futures_rows": 2307,
+ "foreign_rows": 0,
+ "secs": 656.2239747047424,
+ "merged_from": "datav2_20261130_2304",
+ "selected": {
+  "từ 2017-08": "B4_fut",
+  "từ 2015": "B4_prod_2015"
+ },
+ "train_start": "2017-08-10",
+ "sel": [
+  "2019-01-02",
+  "2021-12-31"
+ ],
+ "test_start": "2022-01-01"
+}

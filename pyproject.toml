@@ -1,0 +1,16 @@
+[project]
+name = "dss-vn30"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["._*"]
+
+[tool.ruff.lint]
+ignore = ["EXE002"]   # ổ exFAT đánh dấu mọi file là executable

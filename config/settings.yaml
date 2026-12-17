@@ -1,0 +1,117 @@
+universe:
+  basket: VN30
+  market_proxies: [VN30, VNINDEX]
+  start_date: "2015-01-01"
+  data_source: VCI
+
+portfolio:
+  w_max: 0.20
+  g_max: 0.40
+  min_order_nav: 0.003
+  lot_size: 100
+  settlement_days: 2
+  fee_rate: 0.0025
+  sell_tax: 0.001
+  rebalance_every_h: 20
+  lookback_l: 60
+  tau_bl: auto
+  delta_mkt: 3.0
+  no_trade_band: 0.0
+  drift_rebalance: 0.0
+  cost_amortization_k: 8
+  r14_reduce_risk: false
+  r12_reduce_risk: false
+
+profiles:
+  "Thận trọng":  {lambda: 6.0, g_max: 0.40, cvar95_limit: auto, drawdown_limit: auto}
+  "Cân bằng":    {lambda: 3.0, g_max: 0.40, cvar95_limit: auto, drawdown_limit: auto}
+  "Tăng trưởng": {lambda: 1.5, g_max: 0.40, cvar95_limit: auto, drawdown_limit: auto}
+
+candidates:
+  MIN_VAR: {theta: 0.0}
+  CONSERVATIVE: {profile: "Thận trọng"}
+  BALANCED: {profile: "Cân bằng"}
+  GROWTH: {profile: "Tăng trưởng"}
+  MAX_RET: {theta: .inf}
+
+rules_file: config/rules.yaml
+
+jev:
+  api: decisions
+  base_url: https://openrouter.ai/api/alpha/decisions
+  model: typesafe/jev-1.14
+  timeout_s: 30
+  questions_version: v3
+  max_retries: 2
+  mode: "OFF"
+  user_agent: dss-vn30/0.1
+  thresholds:
+    theta_hi: 0.5
+    theta_lo: 0.3
+    theta_alert: 0.5
+  blend: hard
+
+narration:
+  enabled: false
+  model: claude-haiku-5-5
+
+assistant:
+  base_url: https://openrouter.ai/api/v1/chat/completions
+  model: anthropic/claude-haiku-5.5
+  price_in_per_mtok: 0.10
+  price_out_per_mtok: 0.50
+  reasoning_effort: low
+  max_tokens: 1200
+  max_rounds: 6
+  max_history: 8
+  timeout_s: 60
+  budget_usd: 0.5
+  user_agent: dss-vn30/0.1
+
+db:
+  path_env: DUCKDB_PATH
+  default_path: data/dss_vn30.duckdb
+
+backtest:
+  train_start: "2015-01-01"
+  test_start: "2018-01-01"
+  window: expanding
+  rolling_years: 5
+  retrain_every: 6
+  rf_annual: 0.0
+  initial_capital: 500000000
+  train_universe: members
+  universe: current
+  execution:
+    enabled: false
+    limit_trigger: 0.067
+    adv_cap: 0.10
+    base_bps: 5.0
+    window: 20
+
+models:
+  seed: 42
+  ensemble_seeds: [42, 43, 44, 45, 46]
+  b3: {hidden: 16, epochs: 30, lr: 0.01, val_frac: 0.2, patience: 5}
+  b4: {hidden: 16, emb_dim: 4, hyper_hidden: 16, epochs: 30, lr: 0.003, max_params: 50000, val_frac: 0.2, patience: 5,
+       state_extra: []}
+
+views:
+  skill_filter: significant
+  skill_alpha: 0.10
+  model_gate: true
+  target: excess
+  label_shift: 1
+
+retrain:
+  models_dir: runs/models
+  holdout_points: 4
+  holdout_step: 5
+  promote_ic_margin: 0.0
+  drift_min_points: 3
+  drift_min_ic: 0.0
+  drift_min_hit: 0.48
+  vol_band: 2.0
+
+data:
+  market_cap_quarter_lag_days: 45

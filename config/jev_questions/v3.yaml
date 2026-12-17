@@ -1,0 +1,35 @@
+version: v3
+questions:
+  Q_ACTION:
+    type: choice
+    instructions: "Dùng decision_facts: trong mọi phương án khả thi, phương án có độ hữu dụng U thực hiện cao nhất thuộc nhóm nào? U = lợi suất H phiên tới − chi phí ước tính (0 với HOLD) − (λ/2)·phương sai thực hiện."
+    criteria:
+      HOLD: "Phương án HOLD có U cao nhất trong mọi phương án khả thi."
+      REDUCE_RISK: "Phương án có U cao nhất là MIN_VAR hoặc CONSERVATIVE."
+      REBALANCE: "Phương án có U cao nhất là một phương án khác HOLD, MIN_VAR, CONSERVATIVE."
+      REVIEW: "Các chỉ số trong decision_facts mâu thuẫn nhau, không đủ căn cứ để chọn nhóm nào."
+  Q_PORTFOLIO:
+    type: choice
+    instructions: "Dùng decision_facts: trong các phương án khác HOLD, phương án nào có độ hữu dụng U thực hiện cao nhất? U = lợi suất H phiên tới − chi phí ước tính − (λ/2)·phương sai thực hiện."
+    criteria:
+      MIN_VAR: "MIN_VAR có U cao nhất trong các phương án khác HOLD."
+      CONSERVATIVE: "CONSERVATIVE có U cao nhất trong các phương án khác HOLD."
+      BALANCED: "BALANCED có U cao nhất trong các phương án khác HOLD."
+      GROWTH: "GROWTH có U cao nhất trong các phương án khác HOLD."
+      MAX_RET: "MAX_RET có U cao nhất trong các phương án khác HOLD."
+  Q_RISK:
+    type: score
+    instructions: "Độ biến động thực hiện năm hoá của chỉ số VN30 trong H phiên tới (độ lệch chuẩn lợi suất log ngày × √252) thuộc mức nào, so với market_regime hiện tại?"
+    criteria: ["Rất thấp", "Thấp", "Trung bình", "Cao", "Rất cao"]
+  Q_ALERT:
+    type: noul
+    instructions: "Danh mục đang giữ (HOLD) có bị sụt giảm tối đa từ −5% trở xuống so với giá trị đầu kỳ trong H phiên tới không?"
+    criteria:
+      "true": "Giá trị danh mục đang giữ giảm tối đa từ 5% trở lên trong H phiên tới."
+      "false": "Giá trị danh mục đang giữ giảm tối đa dưới 5% trong H phiên tới."
+  Q_VIEW_TRUST:
+    type: noul
+    instructions: "Trong các nhận định được giữ (views), tỷ lệ nhận định đúng chiều lợi suất thực hiện sau H phiên có lớn hơn 50% không?"
+    criteria:
+      "true": "Tỷ lệ nhận định đúng chiều lợi suất sau H phiên > 50%, nhận định đáng tin."
+      "false": "Tỷ lệ nhận định đúng chiều lợi suất sau H phiên ≤ 50%, nhận định không đáng tin."

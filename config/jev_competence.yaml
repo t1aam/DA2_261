@@ -1,0 +1,25 @@
+meta:
+  run_ids:
+  - jevS_p17_R_shadow
+  - jevS_p17_R_B4_shadow
+  in_sample_from: '2018-01-02'
+  in_sample_to: '2021-12-02'
+  n_records: 100
+  alpha: 0.05
+  generated: 2026-12-08 02:43
+competence:
+  decision:
+    admitted: false
+    n: 100
+    stat: 0.0007058354139734021
+    p: 0.2747733224077836
+  view_trust:
+    admitted: false
+    n: 88
+    stat: 0.5800539083557952
+    p: 0.10281973809819234
+  alert:
+    admitted: false
+    n: 100
+    stat: 0.28087797619047616
+    p: 0.997243195271184

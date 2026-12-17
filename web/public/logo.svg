@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="40" viewBox="0 0 150 40">
+  <rect x="2" y="4" width="32" height="32" rx="8" fill="#0B5394"/>
+  <polyline points="8,27 15,20 20,24 28,13" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="28" cy="13" r="2.4" fill="#E69F00"/>
+  <text x="44" y="26" font-family="Segoe UI, Source Sans Pro, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2A37">DSS VN30</text>
+</svg>

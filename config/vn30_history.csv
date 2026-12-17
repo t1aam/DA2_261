@@ -1,0 +1,21 @@
+effective_date,assumed_date,tickers_in,tickers_out,source,status,note
+2017-07-24,,ROS NVL SAB,HAG HNG ITA,https://bnews.vn/co-phieu-ros-duoc-vao-vn30/51449.html,verified,Ky 7/2017 (tham khao); cong bo 19/07/2017
+2018-01-22,,PLX VJC,KBC PVD,https://viettimes.vn/bo-doi-co-phieu-plx-va-vjc-se-thay-the-pvd-va-kbc-trong-ro-vn30-post68341.html,verified,Ky 1/2018; cong bo 15/01/2018; 1 nguon bao chi (PDF HOSE ban Vietstock khong trich duoc chu) - research/vn30-history.md xac minh 2026-11-20
+2018-07-23,,VPB PNJ VRE,BID BVH NT2,https://www.tinnhanhchungkhoan.vn/hose-them-vpb-pnj-vre-vao-ro-vn30-loai-bid-bvh-va-nt2-post191542.html|https://vietnambiz.vn/chuyen-cac-ma-vao-ra-ro-vn30-113701.htm,verified,2 nguon; cong bo 16/07/2018
+2019-02-11,,VHM EIB HDB TCB,BMP HSG KDC PLX,https://vtv.vn/kinh-te/hose-cong-bo-danh-muc-co-phieu-ro-chi-so-vn30-20190122111534933.htm,verified,Cong bo 22/01/2019
+2019-08-05,,BID BVH,CII DHG,https://vietstock.vn/2019/07/dao-danh-muc-vn30-bid-bvh-thay-the-cii-va-dhg-830-690674.htm,verified,Cong bo 15/07/2019
+2020-02-03,,PLX POW,DPM GMD,https://vietstock.vn/2020/01/dao-danh-muc-vn30-ky-thang-12020-hai-co-phieu-ho-dau-khi-duoc-them-vao-830-725834.htm,verified,Cong bo khoang 20/01/2020
+2020-08-03,,TCH KDH,CTD BVH,https://fili.vn/2020/07/dao-danh-muc-vn30-ky-thang-72020-them-tch-va-kdh-830-777625.htm,verified,Cong bo khoang 20/07/2020
+2021-02-01,,BVH PDR TPB,ROS SAB EIB,https://vneconomy.vn/doi-ro-vn30-ros-sab-eib-nhuong-cho-cho-bvh-pdr-va-tpb-20210118202428637.htm,verified,Cong bo 18/01/2021
+2021-08-02,,ACB SAB GVR,TCH SBT REE,https://vietstock.vn/2021/07/dao-danh-muc-vn30-them-acb-sab-gvr-830-876138.htm,verified,Cong bo 19/07/2021
+2022-08-01,,VIB,PNJ,https://vneconomy.vn/1-6-ty-tan-binh-vib-chinh-thuc-lot-ro-vn30-pnj-bi-loai.htm,verified,Cong bo khoang 18/07/2022
+2023-02-06,,BCM,KDH,https://vneconomy.vn/nhom-vn30-chinh-thuc-co-tan-binh-thay-the-cho-kdh.htm,verified,Cong bo khoang 16/01/2023
+2023-08-07,,SHB SSB,NVL PDR,https://vnbusiness.vn/24h/ro-chi-so-vn30-va-vn-finlead-co-su-thay-doi-1093948.html,verified,1 nguon; cong bo khoang 17/07/2023
+2025-02-03,,LPB,POW,https://vietstock.vn/2025/01/dao-danh-muc-vn30-ky-thang-12025-lpb-the-cho-pow-3358-1263849.htm,verified,Cong bo 20/01/2025
+2025-08-04,,DGC,BVH,https://vietstock.vn/2025/07/dao-danh-muc-vn30-ky-thang-72025-them-dgc-loai-bvh-3358-1329029.htm,verified,Cong bo khoang 16/07/2025
+,,,,,unverified,Ky quy 10/2025 (hieu luc 03/11/2025): khong doi ma theo bao chi (muc vua, research/vn30-history.md 2026-11-20)
+2026-02-02,,VPL,BCM,https://vneconomy.vn/co-phieu-vpl-chinh-thuc-lot-vn30-cac-etf-se-mua-vao-bao-nhieu.htm|https://baodautu.vn/danh-muc-vn30-them-vpl-sau-ky-tai-co-cau-dgc-van-an-toan-vi-the-d497877.html,verified,Ky 1/2026; cong bo 22/01/2026; DGC o lai - xac minh 2026-11-20
+2026-05-13,,BSR,DGC,https://thitruongtaichinhtiente.vn/tai-co-cau-danh-muc-quy-etf-ky-quy-ii-2026-dgc-chinh-thuc-bi-loai-khoi-vn30-bsr-thay-the-82757.html|https://nhadautu.vn/co-phieu-bsr-vao-ro-vn30-tu-ngay-13-5-d104861.html,verified,Thay the bat thuong (DGC vao dien kiem soat); HOSE thong bao 07/05/2026 - xac minh 2026-11-20 (truoc do GIA DINH 2026-02-02)
+,,,,,unverified,Ky quy 4/2026 (hieu luc 04/05/2026): chi doi ty trong, khong doi ma (muc vua, research/vn30-history.md 2026-11-20)
+2026-08-03,,MCH TCX,PLX TPB,https://tapchikinhtetaichinh.vn/hose-cong-bo-danh-muc-vn30-ky-thang-7-2026-bo-sung-mch-va-tcx-161885.html|https://nguoiquansat.vn/hose-cong-bo-danh-muc-vn30-quy-iii-tcx-va-mch-duoc-them-moi-mot-ma-ngan-hang-bi-loai-304176.html|https://phapluatplus.baophapluat.vn/hose-cong-bo-danh-muc-vn30-ky-thang-7-2026.html,verified,3 nguon; cong bo 15/07/2026
+,,,,,unverified,Ky 11/2026 (lich moi thang 2/5/8/11, hieu luc 16/11/2026): chi doi ty trong, khong doi ma (muc vua); anh chup API 13/11/2026 khop ro sau ky 7/2026

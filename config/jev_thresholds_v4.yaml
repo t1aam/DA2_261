@@ -1,0 +1,82 @@
+thresholds:
+  theta_hi: 0.6
+  theta_lo: 0.2
+v4_bins:
+  edges:
+  - 0.3
+  - 0.7
+  p:
+  - 0.6597938144329897
+  - 0.6632653061224489
+  - 0.6632653061224489
+  n:
+  - 97
+  - 1
+  - 0
+  base_rate: 0.6632653061224489
+v4_admitted: true
+calibration:
+  stamp: p24v4h
+  run_ids:
+  - jevS_p24v4h_R_shadow
+  - jevS_p24v4h_R_B4_shadow
+  source_runs:
+    B3: p22b_20261210_0055
+    B4: p22p_20261210_0126
+  to: '2021-12-31'
+  competence:
+    admitted: true
+    n: 100
+    stat: 0.001547334162152137
+    p: 0.0015451826159475358
+  constraint_met: true
+  n_moc: 100
+  n_labeled: 98
+  grid:
+  - theta_hi: 0.6
+    theta_lo: 0.2
+    n: 100
+    mean_d: 0.001547334162152137
+    coverage: 0.98
+  - theta_hi: 0.6
+    theta_lo: 0.3
+    n: 100
+    mean_d: 0.001547334162152137
+    coverage: 0.98
+  - theta_hi: 0.6
+    theta_lo: 0.4
+    n: 100
+    mean_d: 0.001547334162152137
+    coverage: 0.98
+  - theta_hi: 0.7
+    theta_lo: 0.2
+    n: 100
+    mean_d: 0.0
+    coverage: 0.0
+  - theta_hi: 0.7
+    theta_lo: 0.3
+    n: 100
+    mean_d: 0.0
+    coverage: 0.0
+  - theta_hi: 0.7
+    theta_lo: 0.4
+    n: 100
+    mean_d: 0.0
+    coverage: 0.0
+  - theta_hi: 0.8
+    theta_lo: 0.2
+    n: 100
+    mean_d: 0.0
+    coverage: 0.0
+  - theta_hi: 0.8
+    theta_lo: 0.3
+    n: 100
+    mean_d: 0.0
+    coverage: 0.0
+  - theta_hi: 0.8
+    theta_lo: 0.4
+    n: 100
+    mean_d: 0.0
+    coverage: 0.0
+  method: 'bin 3 cố định fit trên mốc <= CAL_END; theta: max TB[U(cổng) − U(luật)]
+    với độ phủ >= 30% (A98)'

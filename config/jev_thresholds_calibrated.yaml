@@ -1,0 +1,31 @@
+thresholds:
+  theta_hi: 0.5
+  theta_lo: 0.3
+  theta_alert: 0.7
+prob_calibration:
+  portfolio:
+    eps: 100.0
+    T: 19.999882
+    n: 100
+    log_loss_before: 28.29977684683827
+    log_loss_after: 1.6094778855445944
+  action:
+    eps: 100.0
+    T: 19.999916
+    n: 100
+    log_loss_before: 24.456339603528164
+    log_loss_after: 1.386300453475865
+calibration:
+  stamp: p17
+  run_ids:
+  - jevS_p17_R_shadow
+  - jevS_p17_R_B4_shadow
+  source_runs:
+    B3: baseline_20261208_0221
+    B4: proposed_20261208_0230
+  from: '2018-01-02'
+  to: '2021-12-31'
+  constraint_met: false
+  n_moc: 100
+  method: 'theta_hi: regret quyết định nhỏ nhất (Judge chạy lại, INCONCLUSIVE ≤ 25%);
+    theta_lo, theta_alert: Brier nhị phân hoá'
