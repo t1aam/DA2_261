@@ -207,7 +207,7 @@ chạy lâu, có script tốn phí gọi API, và không cần cho việc chạy
 | `docs/ASSUMPTIONS.md` | Bảng giả định của hệ thống: ngưỡng luật, ánh xạ hồ sơ rủi ro sang λ, phí |
 | `data/dss_vn30.duckdb` | Giá VN30 từ 05/01/2015, tin CafeF, kết quả backtest và lời gọi Jev; chỉ có trong tệp zip |
 | `runs/models/` | Mô hình đã huấn luyện mà trang Dữ liệu và mô hình hiển thị |
-| `reports/` | Bảng kết quả mà trang Backtest và trang Trợ lý đọc, báo cáo đánh giá Jev |
+| `reports/tables/` | Bảng kết quả thực nghiệm, gồm các bảng mà trang Backtest và trang Trợ lý đọc |
 | `GIT_COMMIT` | Mã commit nguồn của bản gửi, ghi kèm mỗi lần chạy vào cơ sở dữ liệu; chỉ có trong tệp zip, bản clone đọc từ git |
 
 ## 8. Giấy phép
